@@ -6,6 +6,8 @@ Latency-aware causal MCTS over an Emotional Support Conversation (ESC) MDP, with
 
 **Backbone honesty note:** the paper's originally stated "Qwen-9B" backbone was, before this pass, a complete stub (`models/backbone_qwen.py`) that returned all-zero embeddings and a hardcoded reply string — no real encoding or generation ever happened. It now uses a real, small, local, open-weight `Qwen2.5-0.5B-Instruct` model (downsized from "9B" because this project has no GPU access). See [results/README.md](results/README.md) for the full disclosure of this substitution and other known limitations.
 
+**Results, in short:** causal MCTS does not beat a random-policy floor on strategy accuracy (p=0.0524, borderline) in the shipped config — see [results/README.md](results/README.md) for the numbers and [INVESTIGATION.md](INVESTIGATION.md) for why, what was ruled out, and the open question ("why does a collapsed value network outperform a corrected one?") that anyone continuing this work should start from.
+
 ---
 
 ## Quick Start
